@@ -19,6 +19,11 @@ namespace ChipSecuritySystem
 
             foreach (string[] chip in colorChipSets)
             {
+                if (chip == null || chip.Length != 2 || chip[0] == null || chip[1] == null)
+                {
+                    throw new InvalidChipSequenceException(Constants.ErrorMessage);
+                }
+
                 chips.Add(new ColorChip(
                     GetChipEnum(chip[0]), 
                     GetChipEnum(chip[1])
@@ -42,7 +47,7 @@ namespace ChipSecuritySystem
                     return Color.Yellow;
                 case "PURPLE":
                     return Color.Purple;
-                case "Orange":
+                case "ORANGE":
                     return Color.Orange;
                 default:
                     throw new InvalidChipSequenceException(Constants.ErrorMessage);
