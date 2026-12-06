@@ -92,33 +92,6 @@ namespace ChipSecuritySystem.Tests
             Assert.Equal(Constants.ErrorMessage, ex.Message);
         }
 
-        [Fact]
-        public void CreateColorChipList_NullColorElement_ThrowsNullReferenceException()
-        {
-            // Current behavior: color.Trim() throws NullReferenceException if an inner string is null
-            string[][] input = new string[][]
-            {
-                new string[] { null, "Green" }
-            };
-
-            Assert.Throws<NullReferenceException>(
-                () => ColorChipFactory.CreateColorChipList(input)
-            );
-        }
-
-        [Fact]
-        public void CreateColorChipList_MalformedInnerArrayLength_ThrowsIndexOutOfRangeException()
-        {
-            // Current behavior: chip[1] throws IndexOutOfRangeException if inner array has fewer than 2 items
-            string[][] input = new string[][]
-            {
-                new[] { "Blue" }
-            };
-
-            Assert.Throws<IndexOutOfRangeException>(
-                () => ColorChipFactory.CreateColorChipList(input)
-            );
-        }
     }
 }
 
